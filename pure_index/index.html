@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妳有多純情？純情指數測驗｜純情鑑定書</title>
+<meta name="description" content="15 題四選一，從曖昧、牽手到第一次約會，鑑定妳的純情指數。系統會偷偷記下妳每題猶豫幾秒，臉紅的時候手指會變慢。">
+<meta property="og:title" content="妳有多純情？純情指數測驗｜純情鑑定書">
+<meta property="og:description" content="15 題四選一，從曖昧、牽手到第一次約會，鑑定妳的純情指數。系統會偷偷記下妳每題猶豫幾秒，臉紅的時候手指會變慢。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<script>
+/* ===== 設定區：上線前只要改這裡 ===== */
+window.SITE = {
+  BRAND: "女同人格 × 測驗小站",           // 圖卡底部的署名
+  GA_ID: "",          // GA4 評估 ID，例如 "G-XXXXXXXXXX"；留空就不載入 GA
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbyzB-dzh_CVBdB38ciezr_k2qI10MBPipc702FhKeeGDoxbaGbVtZ6xaEjhlTJ89HPVXg/exec",      // Google Apps Script 網頁應用程式網址；留空就不送 Sheet
+  COFFEE_URL: "https://houo.bobaboba.me",  // 贊助連結；留空就隱藏按鈕
+  THREADS_ID: "",     // 妳的 Threads 帳號（不含 @）；留空就隱藏
+  OTHER: [{"title":"妳會愛上哪種女同","url":"../lesbian_type/"},{"title":"妳最愛的約會行程","url":"../date_plan/"},{"title":"看所有測驗","url":"../"}]    // 站內其他測驗
+};
+</script>
+<style>
+/* VOICE 俏皮、自嘲、像朋友在鬧妳
+   IDEA 一個整理好的資料夾：標籤頁、檔案編號、附件
+   PICTURE 結果是一份可以存下來的檔案
+   COLOUR 跟女同人格小站同一套：米白底、墨綠主色、金色點綴
+   TYPE 源泉圓體（站上有就用），沒有就退到粉圓體；標題粗、內文淡 */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2f0,#181514);--ink:light-dark(#251e1d,#f3ece9);--paper:light-dark(#ffffff,#231e1d);--accent:light-dark(#b85c72,#e08aa0);--support:light-dark(#a98f4b,#c9ad68);--line:light-dark(#eadcd8,#3b3230);--soft:light-dark(#6f6360,#a99d99);--surface2:light-dark(#efe4e1,#2d2625)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "GenSenRounded TC","Huninn","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-weight:900;text-wrap:balance;margin:0;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(18px,5vw,40px) 16px 48px}
+.fold{position:relative;padding-top:38px}
+.tab{position:absolute;top:0;left:18px;height:42px;display:flex;align-items:center;gap:10px;padding:0 20px 4px;background:var(--accent);color:#fff;border-radius:16px 16px 0 0;font-weight:900;font-size:15px;letter-spacing:.04em}
+.tab::after{content:"";position:absolute;right:-18px;bottom:0;width:18px;height:18px;background:radial-gradient(circle at 100% 0,transparent 17px,var(--accent) 18px)}
+.no{position:absolute;top:10px;right:18px;font-size:12.5px;color:var(--soft);letter-spacing:.06em}
+.sheet{position:relative;background:var(--paper);border-radius:6px 26px 26px 26px;border-top:6px solid var(--accent);box-shadow:0 1px 2px rgba(33,31,28,.05),0 22px 40px -30px rgba(33,31,28,.35);overflow:hidden}
+.sheet::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:var(--surface2)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;margin-top:16px}
+.pad{padding:24px 22px 28px}
+.label{font-size:13px;font-weight:700;color:var(--support);letter-spacing:.08em;margin:0 0 4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;font-size:17px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.alt{background:var(--support)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.muted{color:var(--soft);font-size:14px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- 首頁 -->
+<style>
+#intro h1{font-size:clamp(32px,8.6vw,46px);line-height:1.12;margin:4px 0 12px}
+#intro p.lead{margin:0;color:var(--soft);font-size:16px}
+.files{display:flex;gap:10px;justify-content:center;padding:30px 0 6px}
+.files span{width:64px;height:78px;border-radius:6px 14px 14px 14px;background:var(--surface2);border-top:5px solid var(--support);display:grid;place-items:center;font-size:30px}
+.files span:nth-child(2){border-top-color:var(--accent);translate:0 -8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.meta span{font-size:13px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700}
+</style>
+<section id="intro" class="fold">
+  <div class="tab">純情鑑定書</div><span class="no" id="introNo"></span>
+  <div class="sheet">
+    <div class="files" aria-hidden="true"><span>💐</span><span>🦌</span><span>🎬</span></div>
+    <div class="pad">
+      <p class="label">純情鑑定</p>
+      <h1>妳有多純情</h1>
+      <p class="lead">15 題四選一，從曖昧、牽手到第一次約會，鑑定妳的純情指數。系統會偷偷記下妳每題猶豫幾秒，臉紅的時候手指會變慢。</p>
+      <div class="meta"><span>15 題四選一</span><span>5 種結果</span><span>約 3 分鐘</span></div>
+      <button class="btn" id="go">開始鑑定 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 作答 -->
+<style>
+.bar{height:8px;border-radius:9px;background:var(--surface2);overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+#qText{font-size:clamp(21px,5.6vw,25px);line-height:1.45;margin:0 0 20px;text-wrap:pretty}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px 14px 58px;border-radius:20px;border:2px solid var(--line);background:var(--paper);position:relative;font-size:16px;line-height:1.5;color:var(--ink);margin-bottom:10px;transition:border-color .15s,transform .15s}
+.opt b{position:absolute;left:16px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:14px}
+.opt:nth-child(2) b{background:var(--support)}.opt:nth-child(3) b{background:var(--soft)}.opt:nth-child(4) b{background:var(--ink);color:var(--paper)}
+.opt:hover{border-color:var(--accent)}
+.opt:active{transform:scale(.98)}
+</style>
+<section id="quiz" class="fold hide">
+  <div class="tab" id="qNo"></div><span class="no" id="qTimer">0.0 秒</span>
+  <div class="sheet"><div class="pad">
+    <div class="bar"><i id="qBar"></i></div>
+    <h2 id="qText"></h2>
+    <div id="opts"></div>
+  </div></div>
+</section>
+
+<!-- 整理中 -->
+<section id="load" class="fold hide">
+  <div class="tab">純情鑑定書</div>
+  <div class="sheet"><div class="pad" style="text-align:center;padding:64px 22px">
+    <div class="files" aria-hidden="true" style="padding:0"><span>💐</span></div>
+    <p id="loadText" style="font-size:20px;font-weight:900;margin:18px 0 0"></p>
+  </div></div>
+</section>
+
+<!-- 結果 -->
+<style>
+#rName{font-size:clamp(32px,8.6vw,46px);line-height:1.1;margin:2px 0 8px;color:var(--accent)}
+#rName span{display:block;font-size:.85em;margin-bottom:6px}
+.tag{font-weight:700;font-size:17px;margin:0 0 12px;color:var(--ink)}
+.desc{margin:0;color:var(--soft);font-size:15.5px;line-height:1.8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 16px}
+.stat{background:var(--surface2);border-radius:18px;padding:12px 14px}
+.stat strong{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--accent)}
+.stat span{font-size:13px;color:var(--soft)}
+.tell{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:18px;padding:14px 16px;font-size:15px;color:var(--ink)}
+.tell b{color:var(--accent)}
+.sec{border-top:1.5px dashed var(--line);margin-top:22px;padding-top:18px}
+.sec h3{font-size:13px;font-weight:700;color:var(--support);letter-spacing:.08em;margin:0 0 6px}
+.sec p{margin:0;font-size:16px;color:var(--ink)}
+.sec+.sec{margin-top:18px}
+.plan{list-style:none;margin:4px 0 0;padding:0}
+.plan li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.plan li:last-child{border-bottom:0}
+.plan time{font-weight:900;color:var(--accent);white-space:nowrap}
+.mix{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.mix i{height:10px;border-radius:9px;background:var(--surface2);overflow:hidden}
+.mix i em{display:block;height:100%;background:var(--accent)}
+.mix span:last-child{text-align:right;color:var(--soft)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}
+.all{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.all li{display:grid;grid-template-columns:2em 1fr;gap:8px;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:12px;background:var(--surface2)}
+.all li b{display:block;font-size:15px}
+.all li.me{outline:2px solid var(--accent)}
+#cardImg{width:100%;border-radius:18px;display:block;margin:8px 0 10px;border:1px solid var(--line)}
+.fb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.fb button{flex:1;min-height:44px;border-radius:999px;border:2px solid var(--line);padding:6px 10px;font-size:15px}
+.fb button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cardh{font-size:19px;margin:0 0 4px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<section id="res" class="hide">
+  <div class="fold">
+    <div class="tab">純情鑑定書</div><span class="no" id="caseNo"></span>
+    <div class="sheet"><div class="pad">
+      <p class="label">妳的純情等級是：</p>
+      <h2 id="rName"></h2>
+      <p class="tag" id="rTag"></p>
+      <p class="desc" id="rDesc"></p>
+      <div class="stats">
+        <div class="stat"><strong id="rPct"></strong><span>純情指數</span></div>
+        <div class="stat"><strong id="rAvg"></strong><span>平均每題猶豫</span></div>
+      </div>
+      <div class="tell" id="rTell"></div>
+      <div id="rExtra"></div>
+      <div class="sec"><h3 id="mixLabel"></h3><div id="rMix"></div>
+        <details><summary id="allSum"></summary><ul class="all" id="rAll"></ul></details>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="card pad">
+    <h3 class="cardh">準不準？</h3>
+    <div class="fb" id="fb"><button data-v="cry">準到想哭</button><button data-v="ok">還好吧</button><button data-v="no">完全不準</button></div>
+  </div>
+
+  <div class="card pad">
+    <h3 class="cardh">分享圖卡</h3>
+    <p class="muted" style="margin:0">手機長按圖片就能存，再發 IG 限動。</p>
+    <img id="cardImg" alt="測驗結果分享圖卡">
+    <div class="row">
+      <a class="btn" id="dl" href="#" download="result.png">下載圖卡</a>
+      <a class="btn alt" id="threads" href="#" target="_blank" rel="noopener">發到 Threads</a>
+    </div>
+    <button class="btn ghost" id="again" style="margin-top:10px">重新作答</button>
+  </div>
+
+  <div class="card pad" id="more">
+    <h3 class="cardh" style="margin-bottom:12px">再玩一個</h3>
+    <div class="row" id="moreLinks"></div>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+</main>
+
+<script>
+const Q = {"id":"pure_index","title":"妳有多純情","sheetName":"純情指數","sub":"純情鑑定","pageTitle":"妳有多純情？純情指數測驗｜純情鑑定書","intro":"15 題四選一，從曖昧、牽手到第一次約會，鑑定妳的純情指數。系統會偷偷記下妳每題猶豫幾秒，臉紅的時候手指會變慢。","start":"開始鑑定","docLabel":"純情鑑定書","caseLabel":"鑑定編號","pctLabel":"純情指數","tellLabel":"臉紅最久的一題","loading":["測量心跳中…","分析臉紅程度…","鑑定完成…"],"resultLead":"妳的純情等級是：","extraLabels":["臉紅說明書","戀愛副作用","給妳的小提醒"],"mixLabel":"妳的純情成分","secondLabel":"妳也有點像","hiLabel":"最純情的一題","loLabel":"最大膽的一題","levelMode":true,"shareText":"我的純情指數是 {pct}%，鑑定結果是「{name}」😳 妳有多純情？","theme":{"bg":"#f7f2f0","bgDark":"#181514","ink":"#251e1d","inkDark":"#f3ece9","paper":"#ffffff","paperDark":"#231e1d","accent":"#b85c72","accentDark":"#e08aa0","support":"#a98f4b","supportDark":"#c9ad68","line":"#eadcd8","lineDark":"#3b3230","soft":"#6f6360","softDark":"#a99d99","surface2":"#efe4e1","surface2Dark":"#2d2625"},"types":{"tian":{"v":100,"min":80,"name":"純情天花板","tag":"牽個手都要冷靜三天","emoji":"💐","desc":"喜歡一個人的時候，連她的 IG 都不太敢按讚。被稱讚會臉紅，被牽手會當機，一句「晚安」可以讓妳開心一整天。妳的喜歡很慢、很真，也很珍貴。","extra":["心跳會在她靠近 50 公分內時自動加速，屬正常現象","容易因為一則訊息失眠，或把聊天紀錄從頭看一遍","不用急著變大膽，喜歡妳這份害羞的人一定會出現"]},"lu":{"v":72,"min":59,"name":"小鹿亂撞型","tag":"表面鎮定，心裡的鹿在跳霹靂舞","emoji":"🦌","desc":"妳會努力裝作沒事，但嘴角很不爭氣。她的每則訊息妳都會看好幾遍，傳一句話要先打草稿。喜歡她這件事，全世界大概只有她不知道。","extra":["一緊張就會講很多話，或突然一句話都說不出來","閨蜜已經被妳的「她是不是在暗示我」截圖洗版","勇敢一點點就好，她可能也在等妳先開口"]},"shell":{"v":50,"min":41,"name":"內心小劇場型","tag":"臉很冷靜，腦內已經演到結婚","emoji":"🎬","desc":"外表看起來淡定又隨性，「還好啊」「都可以」是妳的口頭禪。但只有妳知道，她回一個愛心，妳腦中已經演完告白、交往和一起養貓。","extra":["偷偷存她的照片、把她的歌加進歌單，但表面上什麼都沒發生","容易被說「看不出來妳喜歡她」，其實妳超喜歡","小劇場可以演，但記得也讓她看到一點點預告"]},"ai":{"v":28,"min":23,"name":"曖昧高手型","tag":"撩完就跑，最會讓人睡不著","emoji":"🦊","desc":"妳很懂怎麼讓氣氛變得剛剛好，一句「想我就直說嘛」可以讓對方臉紅半天。妳享受曖昧的拉扯，也很會保護自己的心，不輕易說破。","extra":["身邊常有人問「她到底喜不喜歡我？」，答案只有妳知道","曖昧太久，好對象可能會被別人追走","遇到真的喜歡的人，偶爾把話說清楚，會比撩更動人"]},"driver":{"v":0,"min":0,"name":"戀愛老司機型","tag":"喜歡就說，想見就約","emoji":"🚗","desc":"妳的字典裡沒有「欲擒故縱」。喜歡就直接說，想見就直接約，被拒絕也只是聳聳肩。妳的直球讓人心動，也讓人很有安全感，因為妳從不讓人猜。","extra":["第一次約會就十指緊扣，對方的心跳可能跟不上妳的速度","有時候會嚇到比較慢熟的女生","放慢一點點，讓純情的她也跟得上妳"]}},"questions":[{"q":"喜歡的女生突然傳來一句「在幹嘛」：","opts":[{"t":"盯著螢幕三分鐘才敢回，還先打了草稿","s":{"lu":1}},{"t":"秒讀，但故意等十分鐘再回「沒幹嘛呀」","s":{"shell":1}},{"t":"「在想妳啊，妳呢？」","s":{"ai":1}},{"t":"直接打視訊過去","s":{"driver":1}}]},{"q":"第一次約會，她的手不小心碰到妳的手：","opts":[{"t":"手心狂冒汗，整路不敢看她","s":{"tian":1}},{"t":"表面淡定，回家在床上滾三圈","s":{"shell":1}},{"t":"假裝過馬路自然牽起來，過完也不放","s":{"ai":1}},{"t":"直接十指緊扣","s":{"driver":1}}]},{"q":"她看著妳說「妳今天好可愛」：","opts":[{"t":"臉瞬間爆紅，講話開始結巴","s":{"tian":1}},{"t":"「哪、哪有！」然後偷笑一整天","s":{"lu":1}},{"t":"「只有今天嗎？」","s":{"ai":1}},{"t":"「可愛到想追我嗎？」","s":{"driver":1}}]},{"q":"朋友起鬨要妳們兩個合照：","opts":[{"t":"站得超遠，中間還能再塞一個人","s":{"tian":1}},{"t":"靠近一點點，肩膀碰到就心跳加速","s":{"lu":1}},{"t":"很自然地比 YA，照片傳過來偷偷存三張","s":{"shell":1}},{"t":"直接搭她的肩，還提議再拍一張","s":{"driver":1}}]},{"q":"她在限動發了一首情歌：","opts":[{"t":"反覆聽二十遍，懷疑是不是寫給自己的","s":{"tian":1}},{"t":"截圖傳給閨蜜：「她是不是在暗示我？」","s":{"lu":1}},{"t":"按一個愛心就跑，腦內已經演完一部偶像劇","s":{"shell":1}},{"t":"回她「這首好聽，跟妳一樣」","s":{"ai":1}}]},{"q":"一起看電影，看到主角接吻：","opts":[{"t":"瘋狂喝飲料，假裝很專心","s":{"lu":1}},{"t":"面不改色，但腦內已經自動代入","s":{"shell":1}},{"t":"偷偷轉頭看她的反應","s":{"ai":1}},{"t":"小聲說「這部片好適合約會看」","s":{"driver":1}}]},{"q":"她坐車坐到一半，把頭靠在妳肩上睡著了：","opts":[{"t":"全身僵硬，手麻了也不敢動","s":{"tian":1}},{"t":"偷偷拍一張，假裝什麼都沒發生","s":{"shell":1}},{"t":"幫她把頭調到舒服的位置，順便摸摸頭","s":{"ai":1}},{"t":"等她醒來說「我的肩膀以後都給妳靠」","s":{"driver":1}}]},{"q":"喜歡上一個人的時候，妳通常：","opts":[{"t":"只敢遠遠看，連她的 IG 都不敢按讚","s":{"tian":1}},{"t":"把她的每則訊息看好幾遍","s":{"lu":1}},{"t":"若即若離，讓她猜不透妳在想什麼","s":{"ai":1}},{"t":"喜歡就直接說，被拒絕也沒在怕","s":{"driver":1}}]},{"q":"她傳了一張自拍問「好看嗎」：","opts":[{"t":"心跳太快，回了一個 👍 就把手機蓋起來","s":{"tian":1}},{"t":"打了一大段讚美又刪掉，最後回「很好看」","s":{"lu":1}},{"t":"「還可以啦」，然後偷偷設成手機桌布","s":{"shell":1}},{"t":"「好看，但本人更好看，什麼時候見？」","s":{"driver":1}}]},{"q":"她說「我們好像很久沒見了」：","opts":[{"t":"開始緊張，是不是自己做錯了什麼","s":{"tian":1}},{"t":"嘴角失守：「那、那這週末？」","s":{"lu":1}},{"t":"「對啊，最近好忙」，然後立刻打開行事曆","s":{"shell":1}},{"t":"「想我就直說嘛」","s":{"ai":1}}]},{"q":"半夜十二點，她說她睡不著：","opts":[{"t":"陪她聊到三點，隔天上班整個人撐不住","s":{"lu":1}},{"t":"「快睡啦」，但一直在等她回下一句","s":{"shell":1}},{"t":"「要不要我唱歌給妳聽？」","s":{"ai":1}},{"t":"「睡不著的話，我去找妳？」","s":{"driver":1}}]},{"q":"說到告白，妳覺得：","opts":[{"t":"要等對方先說，我會害羞到想消失","s":{"tian":1}},{"t":"要準備很久，最好寫一封手寫信","s":{"shell":1}},{"t":"不用說破，曖昧最好玩","s":{"ai":1}},{"t":"吃完第一頓飯就可以說了","s":{"driver":1}}]},{"q":"她不小心叫了妳一聲「寶貝」：","opts":[{"t":"當場當機，腦袋一片空白","s":{"tian":1}},{"t":"假裝沒聽到，其實心裡已經在放煙火","s":{"lu":1}},{"t":"「再叫一次？」","s":{"ai":1}},{"t":"從此改口叫她老婆","s":{"driver":1}}]},{"q":"打開妳們的聊天紀錄，最常出現的是：","opts":[{"t":"「謝謝」「不好意思」「晚安」","s":{"tian":1}},{"t":"一堆害羞摀臉的貼圖","s":{"lu":1}},{"t":"「哈哈哈」，但其實妳每句都超認真","s":{"shell":1}},{"t":"「想妳」「在幹嘛」「什麼時候見」","s":{"driver":1}}]},{"q":"交往後第一次去她家：","opts":[{"t":"坐在沙發邊邊，雙手乖乖放膝蓋上","s":{"tian":1}},{"t":"一直找話題，怕空氣突然安靜","s":{"lu":1}},{"t":"假裝很自在，其實偷偷觀察她家每個角落","s":{"shell":1}},{"t":"「妳家好香喔，是妳的味道嗎？」","s":{"ai":1}}]}]};
+</script>
+<script>
+{
+const S = window.SITE, $ = id => document.getElementById(id);
+const qt = s => /^「.*」$/.test(s) ? s : "「" + s + "」";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- 數據：GA4 + Google Sheet ---------- */
+let sid; try { sid = sessionStorage.getItem("lq_sid"); } catch (e) {}
+if (!sid) { sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); try { sessionStorage.setItem("lq_sid", sid); } catch (e) {} }
+const params = new URLSearchParams(location.search);
+const utm = { src: params.get("utm_source") || "", med: params.get("utm_medium") || "", camp: params.get("utm_campaign") || "" };
+if (S.GA_ID) {
+  const g = document.createElement("script"); g.async = true;
+  g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(S.GA_ID);
+  document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", S.GA_ID);
+}
+function track(event, data = {}) {
+  const row = Object.assign({ event, quiz: Q.id, quiz_name: Q.sheetName || Q.title, sid, ref: document.referrer || "", utm_source: utm.src, utm_medium: utm.med, utm_campaign: utm.camp, device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop" }, data);
+  try { if (window.gtag) gtag("event", event, Object.assign({ quiz_id: Q.id }, data)); } catch (e) {}
+  if (S.SHEET_URL) {
+    const body = JSON.stringify(row);
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(S.SHEET_URL, body)))
+        fetch(S.SHEET_URL, { method: "POST", mode: "no-cors", body, keepalive: true }).catch(() => {});
+    } catch (e) {}
+  }
+}
+
+/* ---------- 狀態 ---------- */
+const keys = Object.keys(Q.types), N = Q.questions.length;
+let i = 0, score, hits, picks, times, t0, tick, caseNo, result, order = [];
+const show = id => ["intro", "quiz", "load", "res"].forEach(s => $(s).classList.toggle("hide", s !== id));
+const mkCase = () => "No." + String(Math.floor(Math.random() * 9e4 + 1e4));
+$("introNo").textContent = Q.caseLabel + " " + mkCase();
+track("page_view_quiz");
+
+function start() {
+  i = 0; picks = []; times = []; score = {}; hits = {}; keys.forEach(k => { score[k] = 0; hits[k] = []; });
+  caseNo = mkCase(); show("quiz"); render(); track("quiz_start");
+}
+function render() {
+  const q = Q.questions[i];
+  $("qNo").textContent = "第 " + (i + 1) + " 題／共 " + N + " 題";
+  $("qBar").style.width = (i / N * 100) + "%";
+  $("qText").textContent = q.q;
+  order = q.opts.map((_, n) => n);
+  for (let n = order.length - 1; n > 0; n--) { const r = Math.floor(Math.random() * (n + 1)); [order[n], order[r]] = [order[r], order[n]]; }
+  $("opts").innerHTML = order.map((o, n) => "<button class='opt' data-i='" + o + "'><b>" + "ABCD"[n] + "</b><span>" + esc(q.opts[o].t) + "</span></button>").join("");
+  t0 = performance.now(); clearInterval(tick);
+  tick = setInterval(() => $("qTimer").textContent = ((performance.now() - t0) / 1000).toFixed(1) + " 秒", 100);
+}
+function pick(idx) {
+  const ms = Math.round(performance.now() - t0), q = Q.questions[i], o = q.opts[idx];
+  Object.entries(o.s).forEach(([k, v]) => { score[k] += v; hits[k].push(i); });
+  picks.push(idx); times.push(ms);
+  track("question_answer", { q_index: i + 1, choice: Object.keys(o.s)[0], position: order.indexOf(idx) + 1, hesitation_ms: ms });
+  i++;
+  if (i < N) render(); else finish();
+}
+function finish() {
+  clearInterval(tick); $("qBar").style.width = "100%"; show("load");
+  let n = 0; $("loadText").textContent = Q.loading[0];
+  const lt = setInterval(() => { n++; if (n < Q.loading.length) $("loadText").textContent = Q.loading[n]; }, 650);
+  setTimeout(() => { clearInterval(lt); compute(); }, 650 * Q.loading.length);
+}
+function compute() {
+  /* 計分：每種類型出現次數一樣；先比得分，同分時看哪一型的選項妳選得最快 */
+  const speed = k => hits[k].length ? hits[k].reduce((a, n) => a + times[n], 0) / hits[k].length : Infinity;
+  const ord = keys.slice().sort((a, b) => score[b] - score[a] || speed(a) - speed(b));
+  let top = ord[0], second = ord[1], tie = score[top] === score[second];
+  const sum = keys.reduce((a, k) => a + score[k], 0) || 1;
+  const total = times.reduce((a, b) => a + b, 0), avg = total / N;
+  const speedBonus = Math.max(0, Math.min(8, (6000 - avg) / 600));
+  let pct = Math.max(61, Math.min(99, Math.round(50 + score[top] / sum * 110 + speedBonus)));
+  if (Q.levelMode) { /* 指數型測驗：每個等級有分數 v，取平均當指數，再依 min 門檻決定等級 */
+    pct = Math.max(1, Math.min(99, Math.round(keys.reduce((a, k) => a + score[k] * Q.types[k].v, 0) / sum)));
+    top = keys.slice().sort((a, b) => Q.types[b].min - Q.types[a].min).find(k => pct >= Q.types[k].min) || keys[keys.length - 1];
+    second = ord.find(k => k !== top); tie = false;
+  }
+  const slow = times.indexOf(Math.max(...times));
+  result = { top, second, tie, pct, avg, slow, ord, mix: ord.map(k => [k, Math.round(score[k] / sum * 100)]) };
+  const T = Q.types[top];
+  track("quiz_complete", { result_type: top, second_type: second, score_pct: pct, total_ms: total, slowest_q: slow + 1, tie: tie ? 1 : 0,
+    result_name: T.name + " " + T.emoji,
+    note: "第二順位：" + Q.types[second].name + "｜猶豫最久：第 " + (slow + 1) + " 題 " + (times[slow] / 1000).toFixed(1) + " 秒",
+    score_detail: ord.filter(k => score[k] > 0).map(k => Q.types[k].name + " " + score[k]).join("／") });
+  showResult();
+}
+
+/* ---------- 結果 ---------- */
+function showResult() {
+  const r = result, T = Q.types[r.top], sq = Q.questions[r.slow];
+  $("caseNo").textContent = Q.caseLabel + " " + caseNo;
+  $("rName").innerHTML = "<span>" + T.emoji + "</span>" + esc(T.name);
+  $("rTag").textContent = T.tag;
+  $("rDesc").textContent = T.desc;
+  $("rPct").textContent = r.pct + "%";
+  $("rAvg").textContent = (r.avg / 1000).toFixed(1) + " 秒";
+  $("rTell").innerHTML = "<b>" + esc(Q.tellLabel) + "</b>：第 " + (r.slow + 1) + " 題妳卡了 <b>" + (times[r.slow] / 1000).toFixed(1) + " 秒</b>。" + esc(qt(sq.q.replace(/[：:]$/, ""))) + "，最後選了" + esc(qt(sq.opts[picks[r.slow]].t)) + "。嘴上說隨便，手指很誠實。";
+  const S2 = Q.types[r.second];
+  $("rExtra").innerHTML = Q.extraLabels.map((lab, n) => {
+    if (n === 0 && T.plan) return "<div class='sec'><h3>" + esc(lab) + "</h3><ul class='plan'>" + T.plan.map(p => "<li><time>" + esc(p[0]) + "</time><span>" + esc(p[1]) + "</span></li>").join("") + "</ul></div>";
+    return T.extra[n] ? "<div class='sec'><h3>" + esc(lab) + "</h3><p>" + esc(T.extra[n]) + "</p></div>" : "";
+  }).join("") +
+    (Q.levelMode ? levelWhy() : "<div class='sec'><h3>為什麼是這個結果</h3><ul class='plan'>" + hits[r.top].map(n => "<li><time>第 " + (n + 1) + " 題</time><span>妳選了" + esc(qt(Q.questions[n].opts[picks[n]].t)) + "</span></li>").join("") + "</ul>" +
+    (r.tie ? "<p class='muted' style='margin-top:8px'>妳在「" + esc(T.name) + "」和「" + esc(S2.name) + "」拿到一樣的分數，但選前者時手比較快，所以判定是她。</p>" : "") + "</div>") +
+    "<div class='sec'><h3>" + esc(Q.secondLabel || "第二順位") + "</h3><p>" + esc(S2.emoji + " " + S2.name + "：" + S2.tag) + "</p></div>";
+  $("mixLabel").textContent = Q.mixLabel;
+  $("rMix").innerHTML = r.mix.slice(0, 5).map(([k, v]) => "<div class='mix'><span>" + esc(Q.types[k].name) + "</span><i><em style='width:" + Math.round(v / r.mix[0][1] * 100) + "%'></em></i><span>" + v + "%</span></div>").join("");
+  $("allSum").textContent = "看全部 " + keys.length + " 種結果";
+  $("rAll").innerHTML = keys.map(k => "<li class='" + (k === r.top ? "me" : "") + "'><span>" + Q.types[k].emoji + "</span><span><b>" + esc(Q.types[k].name) + (k === r.top ? "（妳）" : "") + "</b>" + esc(Q.types[k].tag) + "</span></li>").join("");
+  document.querySelectorAll("#fb button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  const text = Q.shareText.replace("{name}", T.name).replace("{pct}", r.pct) + "\n" + location.origin + location.pathname;
+  $("threads").href = "https://www.threads.net/intent/post?text=" + encodeURIComponent(text);
+  show("res"); scrollTo({ top: 0, behavior: "smooth" });
+  drawCard();
+}
+
+function levelWhy() {
+  const v = n => Q.types[Object.keys(Q.questions[n].opts[picks[n]].s)[0]].v;
+  const idx = Q.questions.map((_, n) => n), hi = idx.reduce((a, n) => v(n) > v(a) ? n : a, 0), lo = idx.reduce((a, n) => v(n) < v(a) ? n : a, 0);
+  const li = (lab, n) => "<li><time>" + lab + "</time><span>第 " + (n + 1) + " 題，妳選了" + esc(qt(Q.questions[n].opts[picks[n]].t)) + "</span></li>";
+  return "<div class='sec'><h3>為什麼是這個結果</h3><ul class='plan'>" + li(Q.hiLabel || "最高分", hi) + (hi !== lo ? li(Q.loLabel || "最低分", lo) : "") + "</ul></div>";
+}
+
+/* ---------- 1080×1350 分享圖卡：資料夾造型 ---------- */
+async function drawCard() {
+  try { await document.fonts.ready; await document.fonts.load('64px "Huninn"'); } catch (e) {}
+  const r = result, T = Q.types[r.top], th = Q.theme;
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  const x = c.getContext("2d"), F = '"GenSenRounded TC","Huninn","PingFang TC",sans-serif';
+  const rr = (X, Y, W, H, R) => { x.beginPath(); x.roundRect(X, Y, W, H, R); };
+  x.fillStyle = th.bg; x.fillRect(0, 0, 1080, 1350);
+  // 資料夾背板 + 標籤頁
+  x.fillStyle = th.surface2; rr(70, 150, 940, 1130, 40); x.fill();
+  x.fillStyle = th.accent; rr(70, 80, 380, 110, [32, 32, 0, 0]); x.fill();
+  x.fillStyle = "#fff"; x.font = "900 44px " + F; x.textBaseline = "middle"; x.fillText(Q.docLabel, 116, 132);
+  // 內頁
+  x.fillStyle = th.paper; rr(70, 170, 940, 1110, [0, 40, 40, 40]); x.fill();
+  x.fillStyle = th.accent; x.fillRect(70, 170, 940, 14);
+  x.fillStyle = th.soft; x.font = "30px " + F; x.textAlign = "right"; x.fillText(Q.caseLabel + " " + caseNo, 960, 132); x.textAlign = "left";
+  x.textBaseline = "alphabetic";
+  x.fillStyle = th.support; x.font = "700 32px " + F; x.fillText(Q.resultLead, 120, 280);
+  x.font = "120px serif"; x.fillText(T.emoji, 116, 420);
+  x.fillStyle = th.accent; x.font = "900 " + (T.name.length > 6 ? 88 : 100) + "px " + F; x.fillText(T.name, 120, 550);
+  x.fillStyle = th.ink; x.font = "700 40px " + F; wrap(x, T.tag, 120, 625, 840, 54, 2);
+  x.fillStyle = th.soft; x.font = "33px " + F; wrap(x, T.desc, 120, 730, 840, 54, 5);
+  x.fillStyle = th.support; x.font = "700 32px " + F; x.fillText((Q.secondLabel || "第二順位") + " ▸ " + Q.types[r.second].emoji + " " + Q.types[r.second].name, 120, 1035);
+  x.setLineDash([14, 12]); x.strokeStyle = th.line; x.lineWidth = 4; x.beginPath(); x.moveTo(120, 1075); x.lineTo(960, 1075); x.stroke(); x.setLineDash([]);
+  x.fillStyle = th.accent; x.font = "900 92px " + F; x.fillText(r.pct + "%", 120, 1180);
+  x.fillStyle = th.soft; x.font = "30px " + F; x.fillText(Q.pctLabel, 124, 1226);
+  x.fillStyle = th.support; x.font = "900 60px " + F; x.fillText((times[r.slow] / 1000).toFixed(1) + "s", 600, 1170);
+  x.fillStyle = th.soft; x.font = "30px " + F; x.fillText(Q.tellLabel + "：第 " + (r.slow + 1) + " 題", 600, 1220);
+  x.fillStyle = th.soft; x.font = "28px " + F; x.textAlign = "center"; x.fillText(Q.title + "｜" + S.BRAND, 540, 1322);
+  const url = c.toDataURL("image/png"); $("cardImg").src = url; $("dl").href = url; $("dl").download = Q.id + "_" + r.top + ".png";
+}
+function wrap(x, text, X, Y, W, LH, max) {
+  let line = "", n = 0;
+  for (const ch of text) {
+    if (x.measureText(line + ch).width > W && !"，。、！？」』）：；…～".includes(ch)) { if (++n === max) { x.fillText(line.slice(0, -1) + "…", X, Y); return; } x.fillText(line, X, Y); Y += LH; line = ch; }
+    else line += ch;
+  }
+  x.fillText(line, X, Y);
+}
+
+/* ---------- 事件 ---------- */
+let toastT;
+function toast(m) { $("toast").textContent = m; $("toast").classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("on"), 1800); }
+$("go").addEventListener("click", start);
+$("opts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) pick(+b.dataset.i); });
+document.addEventListener("keydown", e => { if ($("quiz").classList.contains("hide") || e.key.length !== 1) return; let n = "1234".indexOf(e.key); if (n < 0) n = "abcd".indexOf(e.key.toLowerCase()); if (n >= 0 && n < order.length) pick(order[n]); });
+$("again").addEventListener("click", () => { track("retry"); start(); });
+$("dl").addEventListener("click", () => track("share_click", { method: "download" }));
+$("threads").addEventListener("click", () => track("share_click", { method: "threads" }));
+$("cardImg").addEventListener("contextmenu", () => track("share_click", { method: "longpress" }));
+$("fb").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#fb button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  toast("收到，謝謝妳"); track("feedback", { value: b.dataset.v, result_type: result.top, result_name: Q.types[result.top].name });
+});
+const links = (S.OTHER || []).map(o => "<a class='btn ghost' href='" + esc(o.url) + "' data-t='" + esc(o.title) + "'>" + esc(o.title) + "</a>");
+if (S.COFFEE_URL) links.push("<a class='btn alt' href='" + esc(S.COFFEE_URL) + "' target='_blank' rel='noopener' data-c='1'>🧋 請這個網站喝杯珍奶</a>");
+if (S.THREADS_ID) links.push("<a class='btn ghost' href='https://www.threads.net/@" + esc(S.THREADS_ID) + "' target='_blank' rel='noopener' data-th='1'>追蹤 @" + esc(S.THREADS_ID) + "</a>");
+$("moreLinks").innerHTML = links.join("");
+if (!links.length) $("more").classList.add("hide");
+$("moreLinks").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  track(a.dataset.c ? "coffee_click" : a.dataset.th ? "follow_click" : "other_quiz_click", { target: a.dataset.t || a.href });
+});
+}
+</script>
+</body>
+</html>

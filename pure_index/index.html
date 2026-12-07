@@ -130,6 +130,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .plan li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .plan li:last-child{border-bottom:0}
 .plan time{font-weight:900;color:var(--accent);white-space:nowrap}
+.plan.why li{grid-template-columns:1fr;gap:2px}
 .mix{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:10px;margin:7px 0;font-size:14px}
 .mix i{height:10px;border-radius:9px;background:var(--surface2);overflow:hidden}
 .mix i em{display:block;height:100%;background:var(--accent)}
@@ -320,7 +321,7 @@ function levelWhy() {
   const v = n => Q.types[Object.keys(Q.questions[n].opts[picks[n]].s)[0]].v;
   const idx = Q.questions.map((_, n) => n), hi = idx.reduce((a, n) => v(n) > v(a) ? n : a, 0), lo = idx.reduce((a, n) => v(n) < v(a) ? n : a, 0);
   const li = (lab, n) => "<li><time>" + lab + "</time><span>第 " + (n + 1) + " 題，妳選了" + esc(qt(Q.questions[n].opts[picks[n]].t)) + "</span></li>";
-  return "<div class='sec'><h3>為什麼是這個結果</h3><ul class='plan'>" + li(Q.hiLabel || "最高分", hi) + (hi !== lo ? li(Q.loLabel || "最低分", lo) : "") + "</ul></div>";
+  return "<div class='sec'><h3>為什麼是這個結果</h3><ul class='plan why'>" + li(Q.hiLabel || "最高分", hi) + (hi !== lo ? li(Q.loLabel || "最低分", lo) : "") + "</ul></div>";
 }
 
 /* ---------- 1080×1350 分享圖卡：資料夾造型 ---------- */

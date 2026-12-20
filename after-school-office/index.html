@@ -336,7 +336,7 @@ const FRIEND_AFF={jl:6,sx:9,cz:6,yy:5};
 function isFriend(){const c=S.route;return S.aff[c]<FRIEND_AFF[c]||S.radar[c]<2}
 function gate(){if(isFriend()){S.endKey=S.route+'_friend';load(S.route+'_friend')}return step()}
 function pickEnding(){
-  const c=S.route;const kind=isFriend()?'friend':(S.lead>0?'uke':'seme');
+  const c=S.route;const kind=isFriend()?'friend':(S.lead>1?'uke':'seme');
   S.endKey=c+'_'+kind;load(c+'_'+kind);step()
 }
 const EXTRAS={jl:['jl_mid'],sx:['sx_mid'],cz:['cz_mid'],yy:['yy_mid','yy_uke1']};

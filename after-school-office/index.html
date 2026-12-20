@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>放學後的辦公室</title>
+<style>
+:root{
+  --bg:#F4EEE6; --paper:#FFFDF9; --ink:#3B2A20; --sub:#7A6656; --line:#E4D8CA;
+  --me:#8A5A3C; --me-ink:#FFF8F0; --accent:#B07A52;
+  --chip:#E9DFD3; --btn2:#EFE6DB; --card:#fff; --cellbg:#E3D7C9;
+}
+body.night{
+  --bg:#1E1915; --paper:#2A231E; --ink:#EDE2D6; --sub:#B3A190; --line:#3D332B;
+  --me:#A8724F; --me-ink:#FFF8F0; --accent:#D9A27A;
+  --chip:#352C25; --btn2:#352C25; --card:#2F2722; --cellbg:#3A3029;
+}
+body.night .bub{box-shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#2b211b;color:var(--ink);
+  font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+#app{max-width:480px;height:100%;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* 年齡確認、標題 */
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 32px;gap:16px}
+.title{font-size:40px;font-weight:900;line-height:1.15;margin:0}
+.kicker{font-size:14px;color:var(--accent);letter-spacing:2px;margin:0;font-weight:700}
+.desc{font-size:15px;line-height:1.7;color:var(--sub);margin:0}
+.btn{display:block;width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);text-align:left;font-size:16px;font-weight:700}
+.btn.primary{background:var(--me);color:var(--me-ink);border-color:var(--me)}
+.btn:disabled{opacity:.4}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+
+/* 聊天 */
+.head{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));background:var(--paper);border-bottom:1px solid var(--line)}
+.head .t{flex:1;min-width:0}
+.head .t b{display:block;font-size:16px}
+.head .t span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{border:none;background:none;padding:8px;border-radius:10px;font-size:13px;color:var(--sub);font-weight:700}
+.sw{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;padding:2px 3px;font-size:10.5px;font-weight:700;color:var(--sub);flex:none}
+.sw i{position:relative;width:34px;height:20px;border-radius:999px;background:var(--line);transition:background .2s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked="true"] i{background:var(--me)}.sw[aria-checked="true"] i::after{transform:translateX(14px)}
+.iconbtn.on{background:var(--me);color:var(--me-ink)}
+#log{flex:1;overflow-y:auto;padding:14px 12px 20px;display:flex;flex-direction:column;gap:10px}
+.sys{align-self:center;max-width:92%;font-size:13.5px;line-height:1.65;color:var(--sub);text-align:center;padding:2px 6px}
+.place{align-self:center;font-size:12px;color:var(--sub);background:var(--chip);border-radius:999px;padding:4px 12px;font-weight:700}
+.chapter{align-self:stretch;text-align:center;margin:14px 0 6px;font-size:18px;font-weight:900;color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;gap:8px;align-items:flex-start;max-width:86%}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:#ddd center/cover no-repeat;border:2px solid var(--paper)}
+.who{font-size:12px;color:var(--sub);margin:0 0 3px 4px;font-weight:700}
+.bub{background:var(--paper);border-radius:4px 16px 16px 16px;padding:9px 13px;font-size:15.5px;line-height:1.6;box-shadow:0 1px 0 rgba(59,42,32,.06)}
+.row.me .bub{background:var(--me);color:var(--me-ink);border-radius:16px 4px 16px 16px}
+.pic{display:block;width:230px;animation:fadein 1.6s ease both;border-radius:14px;border:3px solid var(--paper);cursor:zoom-in}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#B9A898;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes fadein{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i,.pic{animation:none}}
+.cl{display:inline-block}
+.toast{align-self:center;font-size:12px;color:var(--accent);font-weight:700}
+
+/* 底部 */
+#foot{background:var(--paper);border-top:1px solid var(--line);padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#next{width:100%;padding:13px;border:none;border-radius:12px;background:var(--btn2);font-weight:700;color:var(--sub)}
+.q{font-size:13px;color:var(--sub);font-weight:700;margin:2px 4px 8px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;line-height:1.5}
+.opt.who-opt{display:flex;align-items:center;gap:12px}.opt.who-opt .av{width:44px;height:44px;border-color:var(--line)}.opt.who-opt b{display:block;font-size:16px}.opt.who-opt span{display:block;font-size:12px;color:var(--sub)}.opt:disabled{opacity:.45}
+.opt small{display:block;font-size:11.5px;color:var(--accent);font-weight:800;margin-bottom:2px}
+
+/* 全螢幕 CG、清單 */
+#viewer{position:absolute;inset:0;background:rgba(20,14,10,.97);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#viewer.on{display:flex}
+#vclose{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;border:none;border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:700;z-index:2}
+#viewer img{max-width:100%;max-height:100%;border-radius:10px}
+.list{flex:1;overflow-y:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{aspect-ratio:3/4;border-radius:12px;background:var(--cellbg) center/cover;border:none;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cell.lock{color:var(--sub);text-shadow:none;align-items:center;justify-content:center;font-size:20px}
+.end-item{padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.end-item.lock{color:#B9A898}
+.intro{align-self:stretch;background:var(--paper);border-radius:18px;padding:20px 18px;margin:8px 0 4px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.intro b{display:block;font-size:17px;margin-bottom:8px}
+.intro p{margin:0 0 8px}
+.scene{align-self:stretch;margin:6px 0}.scene img{display:block;width:100%;border-radius:14px;animation:fadein 1.6s ease both;cursor:zoom-in;background:var(--chip)}
+.endcard{align-self:stretch;background:var(--paper);border-radius:18px;padding:22px 18px;margin:12px 0;text-align:center}
+.endcard b{display:block;font-size:20px;margin:6px 0 14px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section class="screen on" id="gate">
+    <div class="center">
+      <p class="kicker">女同攻略遊戲</p>
+      <h1 class="title">放學後的<br>辦公室</h1>
+      <p class="desc">本遊戲含有15+的戀愛曖昧內容與成人角色之間的親密畫面。所有角色皆為成年人，故事純屬虛構。</p>
+      <div class="btns">
+        <button class="btn primary" id="gateYes">我已滿15歲，進入遊戲</button>
+        <button class="btn" onclick="location.href='https://www.google.com'">離開</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="title">
+    <div class="center">
+      <p class="kicker">私立高中・新老師報到</p>
+      <h1 class="title">放學後的<br>辦公室</h1>
+      <p class="desc">你是剛到學校的國文代理老師林語。辦公室裡的四位老師，誰會在放學後留下來等你？</p>
+      <div class="btns">
+        <button class="btn primary" id="newGame">開始新遊戲</button>
+        <button class="btn" id="contGame">繼續上次進度</button>
+        <button class="btn" id="pickGame" style="display:none">跳過第一章，直接選角色</button>
+        <button class="btn" id="openGallery">CG回想</button>
+        <button class="btn" id="openEnds">結局收集</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="chat">
+    <div class="head">
+      <button class="iconbtn" id="back" aria-label="回到標題">選單</button>
+      <div class="t"><b>放學後的辦公室</b><span id="sub">第一章</span></div>
+      <button class="sw" id="bgm" role="switch" aria-checked="true"><span>音樂</span><i></i></button>
+      <button class="sw" id="theme" role="switch" aria-checked="false"><span>夜間</span><i></i></button>
+      <button class="iconbtn" id="auto">自動</button>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div id="foot"><button id="next">點一下繼續</button></div>
+  </section>
+
+  <section class="screen" id="gallery">
+    <div class="head"><button class="iconbtn" data-back>返回</button><div class="t"><b>CG回想</b><span id="gcount"></span></div></div>
+    <div class="list"><div class="grid" id="grid"></div></div>
+  </section>
+
+  <section class="screen" id="ends">
+    <div class="head"><button class="iconbtn" data-back>返回</button><div class="t"><b>結局收集</b><span id="ecount"></span></div></div>
+    <div class="list" id="elist"></div>
+  </section>
+
+  <div id="viewer" role="dialog" aria-label="圖片"><button id="vclose" aria-label="關閉">✕　關閉</button><img alt=""></div>
+</div>
+
+<script src="story.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const SAVE='hk_office_save', UNLOCK='hk_office_cg', ENDS='hk_office_ends', AGE='hk_office_age';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ROUTES=['jl','sx','cz','yy'];
+const ALL_ENDS=[];ROUTES.forEach(c=>['seme','uke','friend'].forEach(k=>ALL_ENDS.push(c+'_'+k)));
+
+let S,lines,i,waiting=false,auto=false,timer=null,busy=false;
+
+// ───── 背景音樂：用瀏覽器即時合成的輕柔鋼琴，不需要任何音樂檔 ─────
+const BGM='hk_office_bgm';
+const Music=(()=>{
+  let ctx,master,verb,on=false,timer=null,next=0,bar=0;
+  // 明亮的大調進行：C → G/B → Am → F（溫柔、像午後的陽光）
+  const CH=[[48,52,55,60],[47,50,55,59],[45,48,52,57],[41,45,48,53]];
+  const ARP=[[60,64,67,72],[59,62,67,71],[57,60,64,69],[57,60,65,69]];
+  const MEL=[72,74,76,79,81,84];
+  const BEAT=.62;   // 每一拍約 0.6 秒，慢慢走，不會太趕
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function init(){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=0;
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+    verb=ctx.createConvolver();const len=ctx.sampleRate*2.2,buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+    verb.buffer=buf;const wet=ctx.createGain();wet.gain.value=.4;
+    lp.connect(master);lp.connect(verb);verb.connect(wet);wet.connect(master);master.connect(ctx.destination);
+    master.lp=lp;
+  }
+  function tone(m,t,dur,vol,type,att){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(att||.015));
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master.lp);o.start(t);o.stop(t+dur+.1)
+  }
+  function schedule(){
+    while(next<ctx.currentTime+1.5){
+      const k=bar%4,t=next;
+      CH[k].forEach(m=>tone(m,t,BEAT*8,.028,'triangle',.6));            // 很輕的和弦鋪底
+      tone(CH[k][0]-12,t,BEAT*4,.05,'sine',.05);                          // 柔和的低音
+      const pat=[0,2,1,3,2,1,3,2];                                         // 像音樂盒一樣的分解和弦
+      pat.forEach((j,n)=>tone(ARP[k][j],t+n*BEAT,1.4,.032,'sine'));
+      if(Math.random()<.7){const n=1+Math.floor(Math.random()*5);          // 偶爾出現的小旋律
+        tone(MEL[Math.floor(Math.random()*MEL.length)],t+n*BEAT,2,.035,'sine')}
+      next+=BEAT*8;bar++;
+    }
+  }
+  return{
+    get on(){return on},
+    start(){if(!ctx)init();ctx.resume();if(on)return;on=true;next=Math.max(next,ctx.currentTime+.1);
+      master.gain.cancelScheduledValues(ctx.currentTime);master.gain.linearRampToValueAtTime(.5,ctx.currentTime+2);
+      schedule();timer=setInterval(schedule,500)},
+    stop(){if(!ctx||!on)return;on=false;clearInterval(timer);master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);
+      setTimeout(()=>{if(!on)ctx.suspend()},900)}
+  }
+})();
+function bgmWanted(){return store.get(BGM,1)===1}
+function bgmUI(){const w=bgmWanted();$('#bgm').setAttribute('aria-checked',w)}
+function bgmToggle(){store.set(BGM,bgmWanted()?0:1);bgmWanted()?Music.start():Music.stop();bgmUI()}
+
+
+function fresh(){return{aff:{jl:0,sx:0,cz:0,yy:0},radar:{jl:0,sx:0,cz:0,yy:0},lead:0,gossip:0,route:null,scene:'start',chapter:'第一章　新老師報到'}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+const log=$('#log');
+function scroll(){log.scrollTop=log.scrollHeight}
+function add(el){log.appendChild(el);scroll();return el}
+function div(cls,html){const d=document.createElement('div');d.className=cls;if(html!=null)d.innerHTML=html;return d}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// 只在標點符號後面換行：每個子句是一個不會被拆開的區塊
+function fmt(t){return String(t).match(/[^，。：；！？、…—」』）]*[，。：；！？、…—」』）]+|[^，。：；！？、…—」』）]+$/g).map(x=>`<span class="cl">${esc(x)}</span>`).join('')}
+function avatar(c){return `<div class="av" style="background-image:url(img/avatar/${c}.webp)"></div>`}
+
+function bubble(c,html,me){
+  const r=div('row'+(me?' me':''));
+  if(me){r.innerHTML=`<div class="bub">${html}</div>`}
+  else{r.innerHTML=`${avatar(c)}<div><div class="who">${CHARS[c].name}</div><div class="bub">${html}</div></div>`}
+  return add(r)
+}
+function typing(c,then,dur){
+  const r=add(div('row',`${avatar(c)}<div><div class="who">${CHARS[c].name}</div><div class="bub typing"><i></i><i></i><i></i></div></div>`));
+  busy=true;setTimeout(()=>{r.remove();busy=false;then()},dur||(auto?650:480))
+}
+
+function load(id){S.scene=id;lines=STORY[id].slice();i=0;save()}
+function save(){store.set(SAVE,{S:JSON.parse(JSON.stringify(S))})}
+function applyFx(fx){
+  if(!fx)return[];const notes=[];
+  for(const k of ['aff','radar'])if(fx[k])for(const c in fx[k]){S[k][c]+=fx[k][c];
+    if(k==='aff'&&fx[k][c]>0)notes.push(`${CHARS[c].name} 好感 +${fx[k][c]*5}`)}
+  if(fx.lead)S.lead+=fx.lead;if(fx.gossip)S.gossip+=fx.gossip;
+  if(fx.gossip>0)notes.push('八卦值上升了');
+  return notes
+}
+function cond(expr){const m=expr.match(/^(\w+)\s*(>=|<=|>|<|==)\s*(-?\d+)$/);if(!m)return false;
+  const v=S[m[1]],n=+m[3];return{'>=':v>=n,'<=':v<=n,'>':v>n,'<':v<n,'==':v==n}[m[2]]}
+
+function wait(){waiting=true;$('#foot').innerHTML='<button id="next">點一下繼續</button>';$('#next').onclick=step;
+  if(auto){clearTimeout(timer);timer=setTimeout(()=>{if(waiting)step()},1500)}}
+
+function step(){
+  if(busy)return;clearTimeout(timer);waiting=false;
+  if(i>=lines.length)return;
+  const it=lines[i++];
+  if(typeof it==='string'){add(div('sys',fmt(it)));return wait()}
+  if(Array.isArray(it)){
+    const [c,,t]=it;
+    if(c==='me'){bubble('me',fmt(t),true);return wait()}
+    return typing(c,()=>{bubble(c,fmt(t));wait()},Math.min(1300,420+t.length*22))
+  }
+  if(it.chapter){S.chapter=it.chapter;$('#sub').textContent=it.chapter;add(div('chapter',esc(it.chapter)));save();return step()}
+  if(it.bg){add(div('place',esc(BGS[it.bg]||it.bg)));return step()}
+  if(it.fx){applyFx(it.fx);return step()}
+  if(it.if){if(cond(it.if))lines.splice(i,0,...it.then);return step()}
+  if(it.goto){load(it.goto);return step()}
+  if(it.scene){
+    busy=true;$('#foot').innerHTML='';
+    return setTimeout(()=>{const r=add(div('scene',`<img src="img/scene/${it.scene}.webp" alt="">`));const im=r.querySelector('img');
+      im.onload=scroll;im.onclick=e=>{e.stopPropagation();openViewer(it.scene,'scene')};
+      setTimeout(()=>{busy=false;wait();if(auto){clearTimeout(timer);timer=setTimeout(()=>{if(waiting)step()},3000)}},1400)},700)
+  }
+  if(it.cg){
+    const c=it.cg.slice(0,2);const un=store.get(UNLOCK,[]);if(!un.includes(it.cg)){un.push(it.cg);store.set(UNLOCK,un)}
+    return typing(c,()=>{const r=bubble(c,`<img class="pic" src="img/cg/${it.cg}.webp" alt="${esc(CGS[it.cg])}">`);
+      r.querySelector('.bub').style.cssText='padding:0;background:none;box-shadow:none';
+      r.querySelector('img').onload=scroll;r.querySelector('img').onclick=e=>{e.stopPropagation();openViewer(it.cg)};
+      busy=true;$('#foot').innerHTML='';setTimeout(()=>{busy=false;wait();if(auto){clearTimeout(timer);timer=setTimeout(()=>{if(waiting)step()},3500)}},1800)},2000)
+  }
+  if(it.choice)return choose(it.choice,it.opts.map(o=>({...o})));
+  if(it.route)return pickRoute();
+  if(it.gate)return gate();
+  if(it.ending)return pickEnding();
+  if(it.end)return ending(it.end);
+  step()
+}
+
+function choose(q,opts){
+  clearTimeout(timer);
+  const f=$('#foot');f.innerHTML=`<div class="q">${esc(q)}</div>`;
+  opts.forEach(o=>{
+    const m=o.t.match(/^【(.+?)】(.*)$/);const b=document.createElement('button');b.className='opt';
+    if(o.html){b.className='opt who-opt';b.innerHTML=o.html;b.disabled=!!o.off}else b.innerHTML=esc(m?m[2]:o.t);
+    b.onclick=()=>{
+      if(o.route)S.route=o.route;
+      bubble('me',fmt(o.say||(m?m[2]:o.t)),true);
+      applyFx(o.fx).forEach(n=>add(div('toast','♥ '+esc(n))));
+      if(o.then)lines.splice(i,0,...o.then);
+      if(o.go)lines.splice(i,0,{goto:o.go});
+      save();f.innerHTML='';step()
+    };
+    f.appendChild(b)
+  })
+}
+
+const ROLE={jl:'體育老師',sx:'美術老師',cz:'自然老師',yy:'數學老師兼學年主任'};
+const READY=['jl','sx','cz','yy'];
+function pickRoute(skipped){
+  if(skipped){add(div('sys','開學第一週的星期五晚上，辦公室只剩下你一個人，你拉開抽屜，發現裡面多了一張紙條。'))}
+  else{
+    const max=Math.max(...ROUTES.map(c=>S.aff[c]));
+    const top=ROUTES.filter(c=>S.aff[c]===max).map(c=>CHARS[c].name).join('、');
+    if(max>0)add(div('toast','♥ 這一週和你最有默契的是：'+esc(top)));
+  }
+  add(div('sys','紙條上沒有署名，你想起了這一週遇到的四個人……'));
+  choose('你想進入誰的故事線？',ROUTES.map(c=>{const off=!READY.includes(c);
+    return{t:CHARS[c].name,say:'我想多了解'+CHARS[c].name+'。',fx:{},go:c+'_note',route:c,off,
+      html:`${avatar(c)}<div><b>${CHARS[c].name}</b><span>${ROLE[c]}${off?'・改版中，敬請期待':''}</span></div>`}}))
+}
+// 每個角色的好朋友門檻不同（蘇曉比較容易給好感，所以門檻比較高）
+const FRIEND_AFF={jl:6,sx:9,cz:6,yy:5};
+function isFriend(){const c=S.route;return S.aff[c]<FRIEND_AFF[c]||S.radar[c]<2}
+function gate(){if(isFriend()){S.endKey=S.route+'_friend';load(S.route+'_friend')}return step()}
+function pickEnding(){
+  const c=S.route;const kind=isFriend()?'friend':(S.lead>0?'uke':'seme');
+  S.endKey=c+'_'+kind;load(c+'_'+kind);step()
+}
+const EXTRAS={jl:['jl_mid'],sx:['sx_mid'],cz:['cz_mid'],yy:['yy_mid','yy_uke1']};
+function ending(name){
+  const got=store.get(ENDS,[]);if(S.endKey&&!got.includes(S.endKey)){got.push(S.endKey);store.set(ENDS,got)}
+  let extra='';const c=S.route;
+  if(c&&got.includes(c+'_seme')&&got.includes(c+'_uke')){const un=store.get(UNLOCK,[]);let n=0;
+    EXTRAS[c].forEach(k=>{if(!un.includes(k)){un.push(k);n++}});store.set(UNLOCK,un);if(n)extra='<p class="desc" style="margin:-6px 0 14px">番外CG已解鎖！</p>'}
+  if(c){const left=3-got.filter(k=>k.indexOf(c+'_')===0).length;if(left>0)extra+=`<p class="desc" style="margin:-6px 0 14px">${esc(CHARS[c].name)}還有 ${left} 種結局等你發現</p>`}
+  store.set(SAVE,null);
+  const card=add(div('endcard',`<div class="kicker">結局解鎖</div><b>${esc(name)}</b>${extra}`));
+  const a=document.createElement('button');a.className='btn primary';a.textContent='回到標題';a.onclick=toTitle;
+  const g=document.createElement('button');g.className='btn';g.style.marginTop='10px';g.textContent='看 CG 回想';g.onclick=openGallery;
+  card.append(a,g);$('#foot').innerHTML='';
+}
+
+function start(saved){
+  log.innerHTML='';show('chat');
+  if(saved){S=saved.S;$('#sub').textContent=S.chapter;add(div('sys','（從上次的進度繼續）'));lines=STORY[S.scene].slice();i=0}
+  else{S=fresh();load('start');
+    const c=add(div('intro','<b>遊戲說明</b>'+'<p>'+fmt('你是剛到學校的國文代理老師林語。第一章會依序遇到四位老師，每一段對話都有四種回覆可以選。')+'</p>'+'<p>'+fmt('你的每一次回覆，都會改變她對你的好感，也決定你們之間誰比較主動。')+'</p>'+'<p>'+fmt('第一章結束後，你可以選擇要走進誰的故事線。你一路上的回覆，會決定你們最後變成什麼樣的關係。每位角色都不只一種結局。')+'</p>'));
+    $('#foot').innerHTML='<button id="next">開始遊戲</button>';$('#next').onclick=()=>{c.style.opacity=.6;step()};waiting=false;return}
+  step()
+}
+function toTitle(){clearTimeout(timer);$('#contGame').disabled=!store.get(SAVE,null);
+  $('#pickGame').style.display=store.get(ENDS,[]).length?'block':'none';show('title')}
+function startPick(){store.set(SAVE,null);log.innerHTML='';show('chat');S=fresh();S.chapter='選擇路線';$('#sub').textContent='選擇路線';
+  lines=[];i=0;pickRoute(true)}
+
+function openViewer(k,dir){const v=$('#viewer');v.querySelector('img').src=`img/${dir||'cg'}/${k}.webp`;v.querySelector('img').alt=dir?'':CGS[k];v.classList.add('on')}
+$('#viewer').onclick=()=>$('#viewer').classList.remove('on');
+
+function openGallery(){
+  const un=store.get(UNLOCK,[]);const g=$('#grid');g.innerHTML='';
+  Object.keys(CGS).forEach(k=>{const b=document.createElement('button');
+    if(un.includes(k)){b.className='cell';b.style.backgroundImage=`url(img/cg/${k}.webp)`;b.textContent=CGS[k];b.onclick=()=>openViewer(k)}
+    else{b.className='cell lock';b.textContent='?';b.setAttribute('aria-label','尚未解鎖')}
+    g.appendChild(b)});
+  $('#gcount').textContent=`已解鎖 ${un.length} / ${Object.keys(CGS).length}`;show('gallery')
+}
+function openEnds(){
+  const got=store.get(ENDS,[]);const l=$('#elist');l.innerHTML='';
+  const label={seme:'攻結局',uke:'受結局',friend:'好朋友結局'};
+  ALL_ENDS.forEach(k=>{const [c,kind]=k.split('_');const has=got.includes(k);
+    l.appendChild(div('end-item'+(has?'':' lock'),has?`${CHARS[c].name}・${label[kind]}`:`${CHARS[c].name}・？？？`))});
+  $('#ecount').textContent=`已收集 ${got.length} / ${ALL_ENDS.length}`;show('ends')
+}
+
+$('#gateYes').onclick=()=>{store.set(AGE,1);if(bgmWanted())Music.start();toTitle()};
+const THEME='hk_office_theme';
+function themeUI(){const n=store.get(THEME)==='night';document.body.classList.toggle('night',n);
+  $('#theme').setAttribute('aria-checked',n)}
+function themeToggle(){store.set(THEME,store.get(THEME)==='night'?'day':'night');themeUI()}
+$('#theme').onclick=themeToggle;themeUI();
+$('#bgm').onclick=bgmToggle;
+// 瀏覽器規定要點擊後才能播放聲音：第一次點擊時依設定開始播放
+document.addEventListener('pointerdown',()=>{if(bgmWanted()&&!Music.on)Music.start()},{once:true});
+bgmUI();
+$('#newGame').onclick=()=>{store.set(SAVE,null);start()};
+$('#contGame').onclick=()=>{const s=store.get(SAVE,null);if(s)start(s)};
+$('#pickGame').onclick=startPick;
+$('#openGallery').onclick=openGallery;$('#openEnds').onclick=openEnds;
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=toTitle);
+$('#back').onclick=()=>{save();toTitle()};
+$('#auto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('on',auto);if(auto&&waiting)step()};
+log.onclick=()=>{if(waiting)step()};
+if(store.get(AGE,0))toTitle();
+})();
+</script>
+</body>
+</html>

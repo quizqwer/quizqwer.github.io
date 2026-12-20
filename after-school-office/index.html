@@ -294,7 +294,7 @@ function choose(q,opts){
     const m=o.t.match(/^【(.+?)】(.*)$/);const b=document.createElement('button');b.className='opt';
     if(o.html){b.className='opt who-opt';b.innerHTML=o.html;b.disabled=!!o.off}else b.innerHTML=esc(m?m[2]:o.t);
     b.onclick=()=>{
-      if(o.route)S.route=o.route;
+      if(o.route){S.route=o.route;track('route_pick',{result_type:o.route,result_name:CHARS[o.route].name})}
       bubble('me',fmt(o.say||(m?m[2]:o.t)),true);
       applyFx(o.fx).forEach(n=>add(div('toast','♥ '+esc(n))));
       if(o.then)lines.splice(i,0,...o.then);
@@ -307,6 +307,18 @@ function choose(q,opts){
 
 const ROLE={jl:'體育老師',sx:'美術老師',cz:'自然老師',yy:'數學老師兼學年主任'};
 const READY=['jl','sx','cz','yy'];
+// ───── 數據：送到 Google Sheet 總表（跟測驗同一套格式）─────
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyzB-dzh_CVBdB38ciezr_k2qI10MBPipc702FhKeeGDoxbaGbVtZ6xaEjhlTJ89HPVXg/exec';
+let sid;try{sid=sessionStorage.getItem('lq_sid')}catch(e){}
+if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{sessionStorage.setItem('lq_sid',sid)}catch(e){}}
+function track(event,data){
+  const p=new URLSearchParams(location.search);
+  const body=JSON.stringify(Object.assign({event,quiz:'after_school_office',quiz_name:'放學後的辦公室',sid,ref:document.referrer||'',
+    utm_source:p.get('utm_source')||'',utm_medium:p.get('utm_medium')||'',utm_campaign:p.get('utm_campaign')||'',
+    device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop'},data||{}));
+  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,body)))fetch(SHEET_URL,{method:'POST',mode:'no-cors',body,keepalive:true}).catch(()=>{})}catch(e){}
+}
+track('page_view_quiz');
 function pickRoute(skipped){
   if(skipped){add(div('sys','開學第一週的星期五晚上，辦公室只剩下你一個人，你拉開抽屜，發現裡面多了一張紙條。'))}
   else{
@@ -383,7 +395,7 @@ $('#bgm').onclick=bgmToggle;
 // 瀏覽器規定要點擊後才能播放聲音：第一次點擊時依設定開始播放
 document.addEventListener('pointerdown',()=>{if(bgmWanted()&&!Music.on)Music.start()},{once:true});
 bgmUI();
-$('#newGame').onclick=()=>{store.set(SAVE,null);start()};
+$('#newGame').onclick=()=>{store.set(SAVE,null);track('quiz_start');start()};
 $('#contGame').onclick=()=>{const s=store.get(SAVE,null);if(s)start(s)};
 $('#pickGame').onclick=startPick;
 $('#openGallery').onclick=openGallery;$('#openEnds').onclick=openEnds;

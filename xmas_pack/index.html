@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕小卡包</title>
+<meta name="description" content="有一包聖誕，寄給你。手指滑過上緣就能撕開，裡面藏了一張閃卡。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="有一包聖誕，寄給你">
+<meta property="og:description" content="手指滑過上緣就能撕開，裡面藏了一張閃卡。">
+<meta property="og:url" content="https://quizqwer.github.io/xmas_pack/">
+<meta property="og:image" content="https://quizqwer.github.io/xmas_pack/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="s_star.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;900&family=Iansui&family=Darumadrop+One&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="sealed">
+<div class="corner"><button type="button" id="snd" class="b ic"></button><button type="button" id="share" class="b">分享<span lang="en">Share</span></button></div>
+<main id="stage">
+<div class="say">
+<h1 id="head">有一包聖誕，寄給你</h1>
+<p id="sub" lang="en">A little pack of Christmas, just for you</p>
+<p id="tip">從包裝上緣滑過去，把它撕開。每次撕開，都會隨機藏一張閃卡。</p>
+</div>
+<div class="slot" id="slot"><div id="flat"></div><div id="deck"></div></div>
+<div class="do" id="do"></div>
+</main>
+<canvas id="gl" aria-hidden="true"></canvas>
+<section id="finish" hidden></section>
+<section id="maker" hidden></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

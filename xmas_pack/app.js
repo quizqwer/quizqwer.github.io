@@ -139,7 +139,7 @@ let looked = false, D = null, tab = 'pack', sel = -1, past = [], lastKey = '', s
 const mk = $('#maker');
 async function openMaker(keep) {
   run++; ripping = false; box.hide(); foil.stop();
-  if (!keep || !D) { const me = run; let d = await store.get().catch(() => null); if (me !== run) return; try { D = d ? clean(d) : clean({ ...DEFAULT, mood: sealed.mood }); } catch { D = clean(DEFAULT); } past = []; tab = 'pack'; sel = -1; if (!d || looked || !D.pin) D.style = getStyle(); looked = false; if (d) setTimeout(() => toast('接著上次的草稿繼續。'), 50); }
+  if (!keep || !D) { const me = run; document.body.dataset.view = 'wait'; let d = await store.get().catch(() => null); if (me !== run) return; try { D = d ? clean(d) : clean({ ...DEFAULT, mood: sealed.mood }); } catch { D = clean(DEFAULT); } past = []; tab = 'pack'; sel = -1; if (!d || looked || !D.pin) D.style = getStyle(); looked = false; if (d) setTimeout(() => toast('接著上次的草稿繼續。'), 50); }
   sess.set('view', 'maker'); view('maker');
   mk.innerHTML = `<div class="top"><h1>做一包送朋友</h1><button class="b" id="undo" type="button">${bi('復原', 'Undo')}</button><button class="b" id="leave" type="button">${bi('離開', 'Close')}</button></div><div class="view"></div><div class="form"></div><div class="bar"><p>編輯時照片只留在你的手機，做成網址才會上傳。</p><button class="b" id="try" type="button">${bi('試撕', 'Try it')}</button><button class="b go" id="seal" type="button">${bi('送給朋友', 'Send')}</button></div>`;
   $('#undo').onclick = undo; $('#leave').onclick = () => { flush(); sess.set('view', null); sealedView(sealed); }; $('#try').onclick = () => { flush(); sealedView(clean(D), true); }; $('#seal').onclick = seal; draw();
@@ -283,7 +283,7 @@ snd.onclick = () => { sfx.muted = !sfx.muted; drawSnd(); }; drawSnd(); $('#share
 /* ---------- start ---------- */
 const warm = () => { for (const o of [FRAMES, ARTS]) for (const k in o) new Image().src = o[k].src; new Image().src = pic('back.webp'); }; setStyle(sealed.style); warm();
 makePack3D($('#gl')).then(async b => { // swap in once ready, unless a tear is already under way
-  while (ripping || drag || tear > 0) { await wait(300); } const live = document.body.dataset.view === 'sealed'; if (printed) await b.wrap(printed); if (document.body.dataset.view === 'sealed' && (ripping || drag || tear > 0)) { box = b; return; } box = b; if (live) { b.show(slotRect); requestAnimationFrame(() => flat.hide()); }
+  while (ripping || drag || tear > 0) { await wait(300); } const live = document.body.dataset.view === 'sealed' && !!printed; if (printed) await b.wrap(printed); if (document.body.dataset.view === 'sealed' && (ripping || drag || tear > 0)) { box = b; return; } box = b; if (live && document.body.dataset.view === 'sealed') { b.show(slotRect); requestAnimationFrame(() => flat.hide()); }
 }).catch(() => { $('#gl').remove(); });
 async function arrive() {
   D = null; sealed = load(); remote = ''; if ($('#dlg').open) $('#dlg').close(); if (!location.hash.startsWith('#s=')) { sealedView(sealed); if (badLink) toast('這個網址不完整，先給你看範例。請朋友再傳一次。'); return; }
